@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('priority');
             $table->unsignedTinyInteger('progress')->default(0);
             $table->unsignedInteger('estimated_hours');
+            $table->string('image_path')->nullable();
         });
     }
 
