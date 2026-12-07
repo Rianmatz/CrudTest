@@ -280,8 +280,8 @@ h1{
 }
 
 .itenshome .box{
-    margin-right: 20px;
-    margin-top: 20px;
+    margin-right: 60px;
+    margin-top: 30px;
     border: 1px solid black;
     width: 300px;
     box-shadow: 4px 4px 8px;
@@ -293,6 +293,10 @@ h1{
     background-color: white;
     width: 300px;
     margin-bottom: 20px;    
+}
+
+#pendentes{
+    flex-wrap: wrap;
 }
 
 
