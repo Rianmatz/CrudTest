@@ -52,8 +52,8 @@
                  @forelse ($pending as $task)
 
                 <div class="box">
+                    @if ($task->image_path)
                     <div class="conteudo">
-                        @if ($task->image_path)
                         <img
                         src="{{ asset('storage/' . $task->image_path) }}"
                         alt="Imagem da tarefa"
