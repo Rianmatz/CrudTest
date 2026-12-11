@@ -192,6 +192,7 @@ input#image.image{
     font-size: 20px;
 }
 
+
 #buttons{
     display: flex;
     justify-content: space-evenly;
@@ -392,12 +393,34 @@ output{
     align-items: center;
 }
 
+#botoes button{
+    border: 1px solid black;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#botoes button:hover{
+    cursor: pointer;
+    background-color: wheat;
+}
+
 #botoes{
     display: flex;
     justify-content: center;
     align-items: center;
     margin-bottom: 20px;
     margin-top: 10px;
+}
+
+#botoes input{
+     border: 1px solid black;
+     padding: 10px;
+     border-radius: 5px;
+}
+
+#botoes input:hover{
+    cursor: pointer;
+    background-color: wheat;
 }
 
 .remover{
