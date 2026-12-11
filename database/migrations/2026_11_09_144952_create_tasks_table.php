@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained();
             $table->string('title');
-            $table->string('description');
             $table->date('date');
             $table->timestamp('complete_in')->nullable();
             $table->boolean('complete')->default(false);

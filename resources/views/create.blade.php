@@ -49,10 +49,6 @@
                             @enderror
                         </div>
                         <div class="duo">
-                            <label for="description">Descrição</label>
-                            <input type="text" id="description" name="description">
-                        </div>
-                        <div class="duo">
                             <label for="date">Prazo</label>
                             <input type="date" id="date" name="date">
                             @error('date')
@@ -81,10 +77,10 @@
                             @error('image')
                             <p class="errors">{{ $message }}</p>
                             @enderror
-                        </div>            
+                        </div>         
                         <input type="submit" value="Criar tarefa" id="criartarefa">
                     </form>
                 </div>
-            </div>
+            </div>  
 </body>
 </html>

@@ -68,7 +68,6 @@ class TasksController extends Controller
 
             $request->validate([
             'title' => 'required|string|max:100',
-            'description' => 'nullable|string',
             'date' => 'date_format:Y-m-d|after_or_equal:today|before_or_equal:2999-12-31',
             'hours' => 'required|integer|min:0|max:999',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:20048',
@@ -84,7 +83,6 @@ class TasksController extends Controller
         ]);
 
         $task->title = $request->title;
-        $task->description = $request->description ?? '';
         $task->date = $request->date;
         $task->user_id = Auth::id();
         $task->priority =  $request->priority;
@@ -110,15 +108,16 @@ class TasksController extends Controller
     }
 
     public function complete(Task $task){
-        $task->complete = true;
-
+        
         abort_if($task->user_id !== Auth::id(), 403);
+
+        $task->complete = true;
 
         $task->complete_in = today();
 
         $task->save();
 
-        return redirect('/mine') ->with('msg', 'Tarefa concluida!');
+        return redirect('/mine?aba=completas') ->with('msg', 'Tarefa concluida!');
     }
 
     public function update(Request $request, Task $task){
@@ -127,7 +126,6 @@ class TasksController extends Controller
 
     $request->validateWithBag('edit', [
         'title' => 'required|string|max:100',
-        'description' => 'nullable|string',
         'date' => 'date_format:Y-m-d|after_or_equal:today|before_or_equal:2999-12-31',
         'hours' => 'required|integer|min:0|max:999',
         'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:20048',
@@ -142,7 +140,6 @@ class TasksController extends Controller
     ]);
 
     $task->title = $request->title;
-    $task->description = $request->description ?? '';
     $task->date = $request->date;
     $task->priority = $request->priority;
     $task->estimated_hours = (int) $request->hours * 60;
@@ -171,7 +168,7 @@ class TasksController extends Controller
     $task->progress = $request->progress;
     $task->save();
 
-    return redirect('/');
+    return redirect('/mine');
     }
 
     public function mine() {
@@ -183,8 +180,7 @@ class TasksController extends Controller
         ->where('complete', false)
         ->when($searchPending, function ($query, $searchPending) {
             $query->where(function ($q) use ($searchPending) {
-                $q->where('title', 'like', "%{$searchPending}%")
-                  ->orWhere('description', 'like', "%{$searchPending}%");
+                $q->where('title', 'like', "%{$searchPending}%");
             });
         })
         ->orderByDesc('id')
@@ -194,8 +190,7 @@ class TasksController extends Controller
         ->where('complete', true)
         ->when($searchComplete, function ($query, $searchComplete) {
             $query->where(function ($q) use ($searchComplete) {
-                $q->where('title', 'like', "%{$searchComplete}%")
-                  ->orWhere('description', 'like', "%{$searchComplete}%");
+                $q->where('title', 'like', "%{$searchComplete}%");
             });
         })
         ->orderByDesc('id')
@@ -207,4 +202,10 @@ class TasksController extends Controller
     public  function create() {
         return view('create');
     }
+
+    public function edit(Task $task) {
+        abort_if($task->user_id !== Auth::id(), 403);
+
+        return view('edit', compact('task'));
+    }   
 }

@@ -15,6 +15,8 @@ Route::patch('/tasks/{task}/progress', [TasksController::class, 'progress']);
 
 Route::get('/mine', [TasksController::class, 'mine'])->middleware('auth');
 Route::get('/create', [TasksController::class, 'create'])->middleware('auth');
+Route::get('/tasks/{task}/edit', [TasksController::class, 'edit'])->middleware('auth');
+
 
 
 Route::middleware([

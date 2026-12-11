@@ -63,22 +63,28 @@
                     <div class="conteudo" >
                         <h1 class="titulo">{{ $task->title }}</h1>
                     </div>
-                    
-                    <div class="conteudo">
-                        <p class="prioridade  {{ $task->priority }}">Prioridade:
-                        {{ ($task->priority) }}</p>
-                    </div>
+
+                    @if (intdiv($task->estimated_hours ?? 0, 60) > 0)
+                            <div class="conteudo">
+                            <p class="horas">Tempo estimado: {{ intdiv($task->estimated_hours, 60) }}H</p>
+                            </div>
+                    @endif
                     
                     <div class="conteudo">
                         <p class="data">Prazo: {{ $task->date?->format('d/m/Y')}}</p>
                     </div>
+                    
+                    <div class="conteudo2">
+                        <p class="prioridade  {{ $task->priority }}">Prioridade:
+                        {{ ($task->priority) }}</p>
+                    </div>
                 </div>
                 @empty
                 @if (request('buscar'))
-                    <p class="buscado">Nenhuma tarefa pendente encontrada com o nome
+                    <p class="buscado">Nenhuma tarefa encontrada com o nome
                     "{{ request('buscar') }}".</p>
                     @else
-                    <p class="buscado">Nenhuma tarefa pendente cadastrada.</p>
+                    <p class="buscado">Nenhuma tarefa cadastrada.</p>
                 @endif
             @endforelse
     </div>
