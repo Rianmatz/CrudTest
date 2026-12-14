@@ -432,6 +432,14 @@ output{
     background-color: red;
     margin: auto;
     margin-bottom: 20px;
+    border: 1px solid black;
+     padding: 10px;
+     border-radius: 5px;
+}
+
+.removercompleta:hover{
+     cursor: pointer;
+    background-color: wheat;
 }
 
 .concluir{
