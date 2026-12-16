@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="app.css">
 
 <x-guest-layout>
     <x-authentication-card>
