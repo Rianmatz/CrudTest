@@ -9,7 +9,7 @@
 
 <body>
 
-     <x-header />
+     <x-header/>
     
     <div id="middle">
         <h2>Editando tarefa: {{ $task->title }}</h2>

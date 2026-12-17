@@ -26,8 +26,8 @@
 </div>
 
 <body>
-    
-    <x-header />
+
+    <x-header/>
 
     <div id="buttons">
         <button type="button" onclick="show('pendentes')">Pendentes</button>

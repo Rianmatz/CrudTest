@@ -8,7 +8,7 @@
 </head>
 <body>
 
-    <x-header />
+    <x-header/>
 
     <div id= "middle">
                 <h2>Criar Nova Tarefa</h2>

@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <x-header />
+    <x-header/>
 
     <div id="container">
 
