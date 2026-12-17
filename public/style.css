@@ -286,7 +286,7 @@ input#image.image{
     margin: 0px;
     padding: 10px;
     font-weight: bold;
-    font-size: 40px;
+    font-size: 45px;
 }
 
 .descrição{
@@ -318,6 +318,11 @@ input#image.image{
 .prioridade.Alta{
     background-color: rgb(255, 80, 80);
 }
+
+.conteudo.horas{
+    margin-bottom: 0px;
+}
+
 .data{
     text-align: center;
     margin: 0px;
@@ -340,7 +345,13 @@ input#image.image{
     display: flex;
     align-items: center;
     text-align: center;
+    justify-content: center;
     width: max-content;
+}
+
+.progresso input{
+    margin: 0px;
+    padding: 0px;
 }
 
 output{
@@ -517,6 +528,55 @@ h3{
     font-size: 20px;
 }
 
+.modal-remover {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-conteudo {
+    background-color: antiquewhite;
+    padding: 25px;
+    border-radius: 10px;
+    width: 450px;
+    text-align: center;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.modal-botoes button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
 
 
+#cancelar-remocao {
+    background-color: yellow;
+    color: black;
+    border: 1px solid black;
+}
+
+#cancelar-remocao:hover{
+    background-color: wheat;
+}
+
+#confirmar-remocao {
+    background-color: #dc2626;
+    color: black;
+    border: 1px solid black;
+}
+
+#confirmar-remocao:hover{
+    background-color: wheat;
+}
 

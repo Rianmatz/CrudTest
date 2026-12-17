@@ -9,34 +9,7 @@
 </head>
 <body>
 
-  
-    <header>
-    @auth
-        <div id="conta">
-            <span id="logado">
-                Logado em: {{ auth()->user()->name }}
-            </span>
-        </div>
-    @endauth
-
-    <nav>
-        @guest
-            <a href="/login">Login</a>
-            <a href="/register">Cadastrar</a>
-        @endguest
-
-        @auth
-            <a href="/">Tarefas</a>
-            <a href="/create">Criar Tarefas</a>
-            <a href="/mine">Minhas Tarefas</a>
-
-            <form action="/logout" method="POST">
-                @csrf
-                <button type="submit" id="sair">Sair da conta</button>
-            </form>
-        @endauth
-    </nav>
-    </header>
+    <x-header />
 
     <div id="container">
 
@@ -61,21 +34,18 @@
                     </div>
                     @endif
                     <div class="conteudo" >
-                        <h1 class="titulo">{{ $task->title }}</h1>
+                        <p class="titulo">{{ $task->title }}</p>
                     </div>
 
                     @if (intdiv($task->estimated_hours ?? 0, 60) > 0)
                             <div class="conteudo">
                             <p class="horas">Tempo estimado: {{ intdiv($task->estimated_hours, 60) }}H</p>
+                            <p class="data">Prazo: {{ $task->date?->format('d/m/Y')}}</p>
                             </div>
                     @endif
                     
                     <div class="conteudo">
-                        <p class="data">Prazo: {{ $task->date?->format('d/m/Y')}}</p>
-                    </div>
-
-                    <div class="conteudo">
-                        <p class="criador">Criado por: {{ $task->user?->name ?? 'Sem nome' }}</p>
+                        <p class="criador"><em>Criado por: {{ $task->user?->name ?? 'Sem nome' }}</em></p>
                     </div>
                     
                     <div class="conteudo2">

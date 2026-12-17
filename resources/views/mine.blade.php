@@ -6,35 +6,28 @@
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
-    <header>
-    @auth
-        <div id="conta">
-            <span id="logado">
-                Logado em: {{ auth()->user()->name }}
-            </span>
+<div id="modal-remover" class="modal-remover">
+    <div class="modal-conteudo">
+        <h2>Confirmando a remoção</h2>
+
+        <p>Tem certeza de que deseja remover esta tarefa?</p>
+
+        <div class="modal-botoes">
+            <button type="button" id="cancelar-remocao">
+                Cancelar
+            </button>
+
+            <button type="button" id="confirmar-remocao">
+                Remover
+            </button>
         </div>
-    @endauth
+    </div>
+</div>
 
-    <nav>
-        @guest
-            <a href="/login">Login</a>
-            <a href="/register">Cadastrar</a>
-        @endguest
-
-        @auth
-            <a href="/">Tarefas</a>
-            <a href="/create">Criar Tarefas</a>
-            <a href="/mine">Minhas Tarefas</a>
-
-            <form action="/logout" method="POST">
-                @csrf
-                <button type="submit" id="sair">Sair da conta</button>
-            </form>
-        @endauth
-    </nav>
-    </header>
+<body>
+    
+    <x-header />
 
     <div id="buttons">
         <button type="button" onclick="show('pendentes')">Pendentes</button>
@@ -76,10 +69,10 @@
                                         </div>
 
                                         <div class="conteudo">
-                                            <h3>Progresso</h3>
                                             <form class="progresso" action="/tasks/{{ $task->id }}/progress" method="post">
                                             @csrf
                                             @method('PATCH')
+                                            <h3>Progresso: </h3>
                                             <input type="range" name="progress" min="0" max="100"
                                                 value="{{ $task->progress }}"
                                                 oninput="this.nextElementSibling.textContent = this.value"
@@ -91,12 +84,9 @@
                                         @if (intdiv($task->estimated_hours ?? 0, 60) > 0)
                                             <div class="conteudo">
                                             <p class="horas">Tempo estimado: {{ intdiv($task->estimated_hours, 60) }}H</p>
+                                            <p class="data">Prazo: {{ $task->date?->format('d/m/Y')}}</p>
                                             </div>
                                         @endif
-
-                                        <div class="conteudo">
-                                            <p class="data">Prazo: {{ $task->date?->format('d/m/Y')}}</p>
-                                        </div>
 
                                         <div id="botoes">
                                             <form action="/tasks/{{ $task->id }}/complete" method="post">
@@ -105,10 +95,11 @@
                                             <input type="submit" class="concluir" value="Concluir">
                                             </form>
                                             <button type="button" onclick="window.location.href='/tasks/{{ $task->id }}/edit'" class="editar">Editar</button>
-                                            <form action="/tasks/{{ $task->id }}" method="post">
+                                            <form action="/tasks/{{ $task->id }}" method="post"   onsubmit="return confirmarRemocao(event, this)">
                                             @csrf
                                             @method('DELETE')
                                             <input type="submit" value="Remover" class="remover">
+                                            
                                             </form>
                                         </div>
 
@@ -195,15 +186,42 @@
             @endforelse
     </div>
         
-    <script>
+<script>
+
     function show(tipo) {
+
     document.getElementById('pendentes').style.display =
         tipo === 'pendentes' ? 'block' : 'none';
 
     document.getElementById('completas').style.display =
         tipo === 'completas' ? 'block' : 'none';
-}
-    </script>
+
+    }
+
+    var formularioAtual = null;
+
+    function confirmarRemocao(event, formulario) {
+
+    event.preventDefault();
+
+    formularioAtual = formulario;
+
+    document.getElementById('modal-remover').style.display = 'flex';
+
+    return false;
+    }
+
+    document.getElementById('cancelar-remocao').onclick = function () {
+        document.getElementById('modal-remover').style.display = 'none';
+        formularioAtual = null;
+    };
+
+    document.getElementById('confirmar-remocao').onclick = function () {
+        if (formularioAtual) {
+        formularioAtual.submit();
+        }
+    };
+</script>
 
 </body>
 </html>
