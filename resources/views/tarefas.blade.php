@@ -73,6 +73,10 @@
                     <div class="conteudo">
                         <p class="data">Prazo: {{ $task->date?->format('d/m/Y')}}</p>
                     </div>
+
+                    <div class="conteudo">
+                        <p class="criador">Criado por: {{ $task->user?->name ?? 'Sem nome' }}</p>
+                    </div>
                     
                     <div class="conteudo2">
                         <p class="prioridade  {{ $task->priority }}">Prioridade:

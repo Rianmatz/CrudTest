@@ -28,14 +28,14 @@ class TasksController extends Controller
 
     if (Auth::check()) {
 
-        $pending = Task::where('user_id', Auth::id())
+        $pending = Task::with('user') ->where('user_id', Auth::id())
             ->where('complete', false)
             ->when($buscar, function ($query) use ($buscar) {
                 $query->where('title', 'like', "%{$buscar}%");
             })
             ->get();
 
-        $complete = Task::where('user_id', Auth::id())
+        $complete = Task::with('user') ->where('user_id', Auth::id())
             ->where('complete', true)
             ->when($buscar, function ($query) use ($buscar) {
                 $query->where('title', 'like', "%{$buscar}%");
@@ -207,5 +207,6 @@ class TasksController extends Controller
         abort_if($task->user_id !== Auth::id(), 403);
 
         return view('edit', compact('task'));
-    }   
+    }
+    
 }
