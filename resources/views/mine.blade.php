@@ -162,7 +162,7 @@
                     <div class="conteudo">
                         <p>Concluída em: {{ $task->complete_in?->format('d/m/Y') ?? 'Não informada' }}</p>
                     </div>
-                    <form action="/tasks/{{ $task->id }}" method="POST">
+                    <form action="/tasks/{{ $task->id }}" method="POST"onsubmit="return confirmarRemocao(event, this)">
                         @csrf
                         @method('DELETE')
                         <input type="submit" value="Remover" class="removercompleta">
