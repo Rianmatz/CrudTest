@@ -7,7 +7,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<div id="modal-remover" class="modal-remover">
+
+<body>
+
+    <div id="modal-remover" class="modal-remover">
     <div class="modal-conteudo">
         <h2>Confirmando a remoção</h2>
 
@@ -25,7 +28,11 @@
     </div>
 </div>
 
-<body>
+     @php
+        $aba = request('aba', request()->has('searchComplete')
+            ? 'completas'
+            : 'pendentes');
+    @endphp
 
     <x-header/>
 
@@ -40,14 +47,15 @@
 
     @endif
         
-                <div id="pendentes"
-    style="display: {{ request('aba') === 'completas' || request()->has('searchComplete') ? 'none' : 'block' }};">
+                <div id="pendentes" style="display: {{ $aba === 'pendentes' ? 'block' : 'none' }};">
 
                     <div class="buscando">
                     
                         <h2>Tarefas Pendentes</h2>
+
                         <form action="/mine" method="GET">
                             <input type="text" id="searchPending" name="searchPending" placeholder="Busque uma tarefa..." value="{{ request('searchPending') }}">
+                            <input type="hidden" name="aba" value="pendentes">
                             <button type="submit" class="buscar">Buscar</button>
                             @if (request('searchPending'))
                                 <button type="button" class="limpar" onclick="window.location.href='/mine'">Limpar</button>
@@ -58,57 +66,9 @@
                     <div id="listadas">
                     
                         @forelse ($pending as $task)
-                            <div class="umatask">
 
-                            @if ($task->image_path)
-                                              <img src="{{ asset('storage/' . $task->image_path) }}" alt="Imagem da tarefa {{ $task->title }}" width="200px">
-                                        @endif
+                            <x-task-card :task="$task" :pendente="true"/>  
 
-                                        <div class="conteudo">
-                                            <p class="titulo">{{ $task->title }}</p>
-                                        </div>
-
-                                        <div class="conteudo">
-                                            <form class="progresso" action="/tasks/{{ $task->id }}/progress" method="post">
-                                            @csrf
-                                            @method('PATCH')
-                                            <h3>Progresso: </h3>
-                                            <input type="range" name="progress" min="0" max="100"
-                                                value="{{ $task->progress }}"
-                                                oninput="this.nextElementSibling.textContent = this.value"
-                                                onchange="this.form.submit()">
-                                                <output>{{ $task->progress }}</output>
-                                            </form>
-                                        </div>
-
-                                        @if (intdiv($task->estimated_hours ?? 0, 60) > 0)
-                                            <div class="conteudo">
-                                            <p class="horas">Tempo estimado: {{ intdiv($task->estimated_hours, 60) }}H</p>
-                                            <p class="data">Prazo: {{ $task->date?->format('d/m/Y')}}</p>
-                                            </div>
-                                        @endif
-
-                                        <div id="botoes">
-                                            <form action="/tasks/{{ $task->id }}/complete" method="post">
-                                            @csrf
-                                            @method('PATCH')
-                                            <input type="submit" class="concluir" value="Concluir">
-                                            </form>
-                                            <button type="button" onclick="window.location.href='/tasks/{{ $task->id }}/edit'" class="editar">Editar</button>
-                                            <form action="/tasks/{{ $task->id }}" method="post"   onsubmit="return confirmarRemocao(event, this)">
-                                            @csrf
-                                            @method('DELETE')
-                                            <input type="submit" value="Remover" class="remover">
-                                            
-                                            </form>
-                                        </div>
-
-                                        <div class="conteudo">
-                                            <p class="prioridade {{ $task->priority }}">
-                                                Prioridade:
-                                            {{ ($task->priority) }}</p>
-                                        </div>          
-                            </div>    
                             @empty
                                 <p class="vazia">
                                     @if (request('searchPending'))
@@ -123,10 +83,10 @@
 
 
      
-   <div id="completas"
-    style="display: {{ request('aba') === 'completas' || request()->has('searchComplete') ? 'block' : 'none' }};">
+   <div id="completas" style="display: {{ $aba === 'completas' ? 'block' : 'none' }};">
 
     <div class="buscando">
+
         <h2>Tarefas Completas</h2>
 
         <form action="/mine" method="GET">
@@ -137,6 +97,7 @@
                 placeholder="Busque uma tarefa..."
                 value="{{ request('searchComplete') }}"
             >
+            <input type="hidden" name="aba" value="completas">
 
             <button type="submit" class="buscar">Buscar</button>
 
@@ -151,30 +112,7 @@
 
     <div id="listadas">
         @forelse ($complete as $task)
-            <div class="umatask">
-                    @if ($task->image_path)
-                        <img src="{{ asset('storage/' . $task->image_path) }}"
-                            alt="Imagem da tarefa {{ $task->title }}">
-                    @endif
-                    <div class="conteudo">
-                        <p class="titulo">{{ $task->title }}</p>
-                    </div>
-                    <div class="conteudo">
-                        <p>Concluída em: {{ $task->complete_in?->format('d/m/Y') ?? 'Não informada' }}</p>
-                    </div>
-                    <form action="/tasks/{{ $task->id }}" method="POST"onsubmit="return confirmarRemocao(event, this)">
-                        @csrf
-                        @method('DELETE')
-                        <input type="submit" value="Remover" class="removercompleta">
-                    </form>
-                    <div class="conteudo">
-                        <p class="prioridade {{ $task->priority }}">
-                            Prioridade:
-                            {{ $task->priority }}
-                        </p>
-                    </div>
-        
-            </div>
+            <x-task-card :task="$task" :pendente="false"/>
             @empty
                 <p class="vazia">
                 @if (request('searchComplete'))
@@ -185,43 +123,9 @@
                 </p>
             @endforelse
     </div>
-        
-<script>
+   </div>
 
-    function show(tipo) {
-
-    document.getElementById('pendentes').style.display =
-        tipo === 'pendentes' ? 'block' : 'none';
-
-    document.getElementById('completas').style.display =
-        tipo === 'completas' ? 'block' : 'none';
-
-    }
-
-    var formularioAtual = null;
-
-    function confirmarRemocao(event, formulario) {
-
-    event.preventDefault();
-
-    formularioAtual = formulario;
-
-    document.getElementById('modal-remover').style.display = 'flex';
-
-    return false;
-    }
-
-    document.getElementById('cancelar-remocao').onclick = function () {
-        document.getElementById('modal-remover').style.display = 'none';
-        formularioAtual = null;
-    };
-
-    document.getElementById('confirmar-remocao').onclick = function () {
-        if (formularioAtual) {
-        formularioAtual.submit();
-        }
-    };
-</script>
+<script src="{{ asset('tasks.js') }}"></script>
 
 </body>
 </html>
