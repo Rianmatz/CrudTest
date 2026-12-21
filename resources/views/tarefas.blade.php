@@ -17,6 +17,7 @@
     <h1>Busque uma tarefa</h1>
     <input type="text" name="buscar" id="buscar" placeholder="buscar..." value="{{ request('buscar') }}">
     </form>
+    
     </div>
 
         <h1>Tarefas pendentes recentes</h1>

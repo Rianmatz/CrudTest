@@ -396,12 +396,27 @@ output{
     justify-content: center;
     margin-left:auto;
     margin-right:auto;
+    background-color: wheat;
+    width: fit-content;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
 }
 
 
 .buscando form{
     display: flex;
     align-items: center;
+}
+
+.buscando button{
+    border: 1px solid black;
+    margin-right: 2px;
+}
+
+.buscando button:hover{
+    cursor: pointer;
+    background-color: antiquewhite;
 }
 
 #botoes button{
