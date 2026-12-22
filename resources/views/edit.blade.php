@@ -22,17 +22,13 @@
                     <label for="title">Nome</label>
                     <input type="text" name="title" id="title"
                            value="{{ old('title', $task->title) }}">
-                    @error('title', 'edit')
-                        <span class="errors">{{ $message }}</span>
-                    @enderror
+                    <x-input-error for="title" bag="edit" />
                 </div>
                 <div class="duo">
                     <label for="date">Prazo</label>
                     <input type="date" name="date" id="date"
                            value="{{ old('date', $task->date?->format('Y-m-d')) }}">
-                    @error('date', 'edit')
-                        <span class="errors">{{ $message }}</span>
-                    @enderror
+                    <x-input-error for="date" bag="edit" />
                 </div>
                 <div class="duo">
                     <label for="priority">Prioridade</label>
@@ -44,18 +40,13 @@
                             </option>
                         @endforeach
                     </select>
-                    @error('priority', 'edit')
-                        <span class="errors">{{ $message }}</span>
-                    @enderror
                 </div>
                 <div class="duo">
                     <label for="hours">Tempo estimado (horas)</label>
                     <input type="number" name="hours" id="hours"
                            min="0" max="999"
                            value="{{ old('hours', intdiv($task->estimated_hours ?? 0, 60)) }}">
-                    @error('hours', 'edit')
-                        <span class="errors">{{ $message }}</span>
-                    @enderror
+                    <x-input-error for="hours" bag="edit" />
                 </div>
                 <div class="duo">
                     <label for="image">Trocar imagem</label>
@@ -65,9 +56,7 @@
                     @endif
                     <input type="file" name="image" id="image" class="image"
                            accept="image/png,image/jpeg,image/webp">
-                    @error('image', 'edit')
-                        <span class="errors">{{ $message }}</span>
-                    @enderror
+                    <x-input-error for="image" bag="edit" />
                 </div>
                 <button type="submit" class="salvar">Salvar alterações</button>
             </form>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
 </head>
 <body>
 
@@ -17,17 +17,13 @@
                         @csrf
                         <div class="duo">
                             <label for="name">Nome</label>
-                            <input type="text" id="name" name="title">
-                            @error('title')
-                            <p class="errors">{{ $message }}</p>
-                            @enderror
+                            <input type="text" id="name" name="title" value="{{ old('title') }}">
+                            <x-input-error for="title"/>
                         </div>
                         <div class="duo">
                             <label for="date">Prazo</label>
-                            <input type="date" id="date" name="date">
-                            @error('date')
-                                <p class="errors">{{ $message }}</p>
-                            @enderror
+                            <input type="date" id="date" name="date" value="{{ old('date') }}">
+                            <x-input-error for="date"/>
                         </div>
                         <div class="duo">
                             <label for="priority">Prioridade</label>
@@ -41,16 +37,12 @@
                             <label for="hours">Tempo estimado (H)</label>
                             <input type="number" name="hours" id="hours" min="0" max="999" placeholder="0"
                                 value="{{ old('hours') }}">
-                                @error('hours') 
-                                <p class="errors">{{ $message }}</p> 
-                                @enderror
+                                <x-input-error for="hours"/>
                         </div>
                         <div class="duo">
                             <label for="image">Imagem</label>
                             <input type="file" name="image" id="image" class="image" accept="image/png,image/jpeg,image/webp">
-                            @error('image')
-                            <p class="errors">{{ $message }}</p>
-                            @enderror
+                            <x-input-error for="image" />
                         </div>         
                         <input type="submit" value="Criar tarefa" id="criartarefa">
                     </form>

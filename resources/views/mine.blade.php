@@ -66,8 +66,8 @@
                                     @endif
                                 </p>
                             @endforelse
-                </div>
-            </div>    
+                    </div>
+                </div>    
 
 
      

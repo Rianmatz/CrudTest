@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
 
     <h1>Busque uma tarefa</h1>
     <input type="text" name="buscar" id="buscar" placeholder="buscar..." value="{{ request('buscar') }}">
-    
+
     </form>
     
     </div>
@@ -40,7 +40,7 @@
                         <p class="titulo">{{ $task->title }}</p>
                     </div>
 
-                    @if (intdiv($task->estimated_hours ?? 0, 60) > 0)
+                    @if ($task->estimated_hours)
                             <div class="conteudo">
                             <p class="horas">Tempo estimado: {{ intdiv($task->estimated_hours, 60) }}H</p>
                             <p class="data">Prazo: {{ $task->date?->format('d/m/Y')}}</p>
