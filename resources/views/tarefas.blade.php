@@ -14,8 +14,10 @@
     <div id="container">
 
     <form action="/" method="GET">
+
     <h1>Busque uma tarefa</h1>
     <input type="text" name="buscar" id="buscar" placeholder="buscar..." value="{{ request('buscar') }}">
+    
     </form>
     
     </div>

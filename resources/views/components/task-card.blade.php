@@ -59,6 +59,7 @@
 @else
 
 <div class="umatask">
+    
                     @if ($task->image_path)
                         <img src="{{ asset('storage/' . $task->image_path) }}"
                             alt="Imagem da tarefa {{ $task->title }}">
@@ -80,5 +81,5 @@
                             {{ $task->priority }}
                         </p>
                     </div>
-            </div>
+</div>
 @endif            

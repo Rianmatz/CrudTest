@@ -49,19 +49,7 @@
         
                 <div id="pendentes" style="display: {{ $aba === 'pendentes' ? 'block' : 'none' }};">
 
-                    <div class="buscando">
-                    
-                        <h2>Tarefas Pendentes</h2>
-
-                        <form action="/mine" method="GET">
-                            <input type="text" id="searchPending" name="searchPending" placeholder="Busque uma tarefa..." value="{{ request('searchPending') }}">
-                            <input type="hidden" name="aba" value="pendentes">
-                            <button type="submit" class="buscar">Buscar</button>
-                            @if (request('searchPending'))
-                                <button type="button" class="limpar" onclick="window.location.href='/mine'">Limpar</button>
-                            @endif
-                        </form>
-                    </div>
+                    <x-task-search field="searchPending" aba="pendentes" :value="request('searchPending', '')"/>
 
                     <div id="listadas">
                     
@@ -85,30 +73,7 @@
      
    <div id="completas" style="display: {{ $aba === 'completas' ? 'block' : 'none' }};">
 
-    <div class="buscando">
-
-        <h2>Tarefas Completas</h2>
-
-        <form action="/mine" method="GET">
-            <input
-                type="text"
-                id="searchComplete"
-                name="searchComplete"
-                placeholder="Busque uma tarefa..."
-                value="{{ request('searchComplete') }}"
-            >
-            <input type="hidden" name="aba" value="completas">
-
-            <button type="submit" class="buscar">Buscar</button>
-
-            @if (request('searchComplete'))
-                <button type="button" class="limpar"
-                    onclick="window.location.href='/mine'">
-                    Limpar
-                </button>
-            @endif
-        </form>
-    </div>
+    <x-task-search field="searchComplete" aba="completas" :value="request('searchComplete', '')"/>
 
     <div id="listadas">
         @forelse ($complete as $task)
